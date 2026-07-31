@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف Ahmed & Jumana</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Tangerine:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf3ea;
+    --rose:#c98a8a;
+    --rose-dark:#a8646b;
+    --gold:#b98d4f;
+    --ink:#4a3b3b;
+    --line:#e3cdb8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(201,138,138,0.15), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(185,141,79,0.15), transparent 40%),
+      var(--cream);
+    font-family:'Amiri', serif;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  #petals{
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
+  }
+  .petal{
+    position:absolute;
+    top:-40px;
+    font-size:20px;
+    opacity:0.85;
+    user-select:none;
+    animation-name:fall;
+    animation-timing-function:linear;
+    animation-iteration-count:infinite;
+  }
+  @keyframes fall{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); }
+    50%{ transform:translateY(50vh) translateX(20px) rotate(180deg); }
+    100%{ transform:translateY(110vh) translateX(-15px) rotate(360deg); }
+  }
+  .card{ position:relative; z-index:1; }
+  .card{
+    max-width:520px;
+    width:100%;
+    background:#fffdf9;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:44px 32px 40px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(90,60,40,0.12);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before, .card::after{
+    content:"";
+    position:absolute;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(201,138,138,0.18), transparent 70%);
+  }
+  .card::before{ top:-40px; right:-40px; }
+  .card::after{ bottom:-40px; left:-40px; }
+
+  .flowers{
+    font-size:20px;
+    letter-spacing:4px;
+    margin-bottom:18px;
+    color:var(--rose);
+  }
+  .bismillah{
+    font-size:26px;
+    color:var(--gold);
+    margin:6px 0 18px;
+  }
+  .verse{
+    font-size:16px;
+    line-height:1.9;
+    color:var(--ink);
+    margin:0 0 26px;
+    padding:0 2px;
+    white-space:nowrap;
+  }
+  .label{
+    font-family:'Amiri', serif;
+    font-size:14px;
+    letter-spacing:3px;
+    color:var(--rose-dark);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .names{
+    font-family:'Tangerine', cursive;
+    font-weight:700;
+    font-size:72px;
+    color:var(--rose-dark);
+    line-height:1.2;
+    margin:0 0 6px;
+    direction:ltr;
+    letter-spacing:1px;
+  }
+  .amp{
+    color:var(--gold);
+  }
+  .invite-line{
+    font-size:16px;
+    color:var(--ink);
+    margin:14px 0 26px;
+  }
+  .divider{
+    width:60px;
+    height:1px;
+    background:var(--line);
+    margin:0 auto 24px;
+    position:relative;
+  }
+  .divider::before{
+    content:"✦";
+    position:absolute;
+    top:-9px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#fffdf9;
+    padding:0 8px;
+    color:var(--gold);
+    font-size:14px;
+  }
+  .details{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    margin-bottom:28px;
+  }
+  .detail-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size:16px;
+    border:1px solid var(--rose-dark);
+    border-radius:30px;
+    padding:10px 24px;
+    background:linear-gradient(160deg, #fff, #f6ece1);
+  }
+  .detail-row .icon{ font-size:18px; }
+
+  .countdown-title{
+    font-size:14px;
+    letter-spacing:2px;
+    color:var(--rose-dark);
+    margin-bottom:14px;
+  }
+  .countdown{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+  }
+  .time-box{
+    background:linear-gradient(160deg, #fff, #f6ece1);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    min-width:64px;
+  }
+  .time-box .num{
+    font-size:24px;
+    font-weight:700;
+    color:var(--rose-dark);
+    display:block;
+  }
+  .time-box .unit{
+    font-size:12px;
+    color:var(--gold);
+    margin-top:2px;
+    display:block;
+  }
+
+  .map-btn{
+    display:inline-block;
+    background:var(--rose-dark);
+    color:#fffdf9;
+    text-decoration:none;
+    padding:12px 28px;
+    border-radius:30px;
+    font-size:15px;
+    letter-spacing:1px;
+    transition:transform .2s ease, box-shadow .2s ease;
+    box-shadow:0 8px 20px rgba(168,100,107,0.35);
+  }
+  .map-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 26px rgba(168,100,107,0.45);
+  }
+
+  @media (max-width:400px){
+    .names{ font-size:52px; }
+    .time-box{ min-width:56px; padding:10px 8px; }
+    .verse{ font-size:12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="petals"></div>
+
+<div class="card">
+  <div class="bismillah">﷽</div>
+
+  <p class="verse">
+    ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ﴾
+  </p>
+
+  <div class="label">Wedding Invitation</div>
+  <div class="names">Ahmed <span class="amp">&amp;</span> Jumana</div>
+
+  <p class="invite-line">بكل الحب والامتنان، يشرفنا حضوركم ومشاركتكم فرحتنا في هذا اليوم المميز</p>
+
+  <div class="divider"></div>
+
+  <div class="details">
+    <div class="detail-row"><span class="icon">📅</span><span>5 سبتمبر 2026</span></div>
+    <div class="detail-row"><span class="icon">🕙</span><span>10:00 مساءً</span></div>
+    <div class="detail-row"><span class="icon">📍</span><span>Marwan Village</span></div>
+  </div>
+
+  <div class="countdown-title">متبقي على الزفاف</div>
+  <div class="countdown">
+    <div class="time-box"><span class="num" id="days">00</span><span class="unit">يوم</span></div>
+    <div class="time-box"><span class="num" id="hours">00</span><span class="unit">ساعة</span></div>
+    <div class="time-box"><span class="num" id="minutes">00</span><span class="unit">دقيقة</span></div>
+    <div class="time-box"><span class="num" id="seconds">00</span><span class="unit">ثانية</span></div>
+  </div>
+
+  <a class="map-btn" href="https://maps.app.goo.gl/FfRYS5rkNzdHVsYu9" target="_blank" rel="noopener">📍 Location</a>
+</div>
+
+<script>
+  const weddingDate = new Date("2026-09-05T22:00:00").getTime();
+
+  function updateCountdown(){
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+
+    if(distance < 0){
+      document.getElementById("days").textContent = "00";
+      document.getElementById("hours").textContent = "00";
+      document.getElementById("minutes").textContent = "00";
+      document.getElementById("seconds").textContent = "00";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+    document.getElementById("days").textContent = String(days).padStart(2,"0");
+    document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  const petalEmojis = ["🌸","🌹","🌺","🌼","🌷"];
+  const petalContainer = document.getElementById("petals");
+  const petalCount = 22;
+
+  for(let i=0; i<petalCount; i++){
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    petal.style.left = Math.random()*100 + "vw";
+    petal.style.fontSize = (14 + Math.random()*16) + "px";
+    petal.style.animationDuration = (8 + Math.random()*10) + "s";
+    petal.style.animationDelay = (Math.random()*10) + "s";
+    petalContainer.appendChild(petal);
+  }
+</script>
+
+</body>
+</html>
